@@ -1,0 +1,60 @@
+import java.util.Scanner;
+
+public class RecursiveTextAnalyzer {
+
+    // Recursive function to count characters
+    static int countCharacters(String s, int index) {
+        if (index == s.length()) {
+            return 0;
+        }
+        return 1 + countCharacters(s, index + 1);
+    }
+
+    // Recursive function to count vowels
+    static int countVowels(String s, int index) {
+        if (index == s.length()) {
+            return 0;
+        }
+
+        char ch = Character.toLowerCase(s.charAt(index));
+        int count = (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') ? 1 : 0;
+
+        return count + countVowels(s, index + 1);
+    }
+
+    // Recursive function to reverse a string
+    static String reverseString(String s, int index) {
+        if (index < 0) {
+            return "";
+        }
+        return s.charAt(index) + reverseString(s, index - 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("===== Recursive Text Analyzer =====\n");
+
+        System.out.print("Enter a sentence: ");
+        String input = sc.nextLine().trim();
+
+        // Split sentence into words (Array usage)
+        String[] words = input.split("\\s+");
+
+        int totalChars = countCharacters(input, 0);
+        int totalVowels = countVowels(input, 0);
+
+        System.out.println("\n----- Analysis Result -----");
+        System.out.println("Total words: " + words.length);
+        System.out.println("Total characters (including spaces): " + totalChars);
+        System.out.println("Total vowels: " + totalVowels);
+
+        System.out.println("\nReversed words (using recursion):");
+        for (String word : words) {
+            System.out.println(reverseString(word, word.length() - 1));
+        }
+
+        System.out.println("\n===================================");
+        sc.close();
+    }
+}
